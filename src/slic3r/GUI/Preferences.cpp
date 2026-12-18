@@ -1296,6 +1296,27 @@ wxBoxSizer* PreferencesDialog::create_item_downloads(wxString title, wxString to
     return m_sizer;
 }
 
+#ifdef _WIN32
+void PreferencesDialog::show_ui_scale_note()
+{
+    if (m_ui_scale_note == nullptr)
+        return;
+    const int unused = ui_scale_fixed() ? 0 : ui_scale_unused_steps(this);
+    wxString  note;
+    if (ui_scale_fixed())
+        // TRN Preferences, under Interface size, while a command line option sets the size until OrcaSlicer closes. The
+        // row shows the saved setting, which the option does not change.
+        note = _L("(set for this run by the command line)");
+    else if (unused < 0)
+        note = _L("OrcaSlicer is already as small as it can be on this display.");
+    else if (unused > 0)
+        note = _L("OrcaSlicer is already as large as it can be on this display.");
+    m_ui_scale_note->SetLabel(note);
+    m_ui_scale_note->Show(!note.empty());
+    m_parent->Layout();
+}
+#endif
+
 void PreferencesDialog::show_download_path()
 {
     if (m_download_path_text == nullptr)
@@ -2006,6 +2027,9 @@ void PreferencesDialog::on_dpi_changed(const wxRect &suggested_rect) {
     m_mcp_transport_hint->Wrap(FromDIP(MCP_HINT_WIDTH));
     m_mcp_agent_hint->Wrap(FromDIP(MCP_HINT_WIDTH));
     m_mcp_copy_button->SetMinSize(FromDIP(MCP_COPY_BUTTON_SIZE)); // Rescale() restored the Parameter style's width
+#ifdef _WIN32
+    show_ui_scale_note(); // the dialog may be on a display that takes more or fewer of the steps
+#endif
 
     wxCommandEvent event(wxEVT_TAB_SEL_CHANGED, m_pref_tabs->GetId());
     event.SetInt(sel);
@@ -2293,6 +2317,17 @@ void PreferencesDialog::add_rows_after(wxFlexGridSizer* g_sizer, const Ops::Pref
             _L("Choose which toolbar icons are shown and in what order."), [this]() { show_toolbar_customize_dialog(this); });
         g_sizer->Add(item_customize_toolbar);
     }
+#ifdef _WIN32
+    else if (p.key == "ui_scale_adjust") {
+        m_ui_scale_note = new ::Label(m_parent, ::Label::Body_13, wxEmptyString);
+        m_ui_scale_note->SetForegroundColour(wxColour("#6B6B6B"));
+        auto item_ui_scale_note = new wxBoxSizer(wxHORIZONTAL);
+        item_ui_scale_note->AddSpacer(FromDIP(DESIGN_LEFT_MARGIN));
+        item_ui_scale_note->Add(m_ui_scale_note, 0, wxBOTTOM, FromDIP(4));
+        g_sizer->Add(item_ui_scale_note);
+        show_ui_scale_note();
+    }
+#endif
 #ifdef SLIC3R_CAD
     else if (p.key == "enable_cad_feature") {
         // The checkbox is the saved preference; --cad turns the feature on for this run without changing it.
