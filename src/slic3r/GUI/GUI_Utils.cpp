@@ -360,7 +360,7 @@ bool confirm_save_presets_with_unresolved_plugins(wxWindow* parent, const std::v
 int get_dpi_for_window(const wxWindow *window)
 {
 #ifdef _WIN32
-    // The interface size preference and --ui-scale move the DPI the UI is drawn at (wxMSWAdjustDPI()).
+    // The interface zoom level preference and --ui-scale move the DPI the UI is drawn at (wxMSWAdjustDPI()).
     return wxMSWAdjustDPI(get_system_dpi_for_window(window));
 #else
     return get_system_dpi_for_window(window);

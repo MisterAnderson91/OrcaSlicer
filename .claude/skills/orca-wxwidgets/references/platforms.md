@@ -73,7 +73,7 @@ Contents: [Rules](#rules) Â· [The wx build Orca uses](#the-wx-build-orca-uses) Â
   `if (WIN32)`. The `PATCH_COMMAND` first restores the files it patches with `git checkout -f --` and
   then runs `git apply`, because the git update step reruns the patch step on every deps build. It adds
   `wxMSWAdjustDPI()` (declared in `wx/msw/private.h`), which moves a display's DPI by the steps of the
-  Interface size preference (`ui_scale_adjust`, -3 to 3 of the scales Windows offers, within 100% and
+  Interface zoom level preference (`ui_scale_adjust`, -3 to 3 of the scales Windows offers, within 100% and
   500%), or fixes one DPI for every display where `ORCASLICER_UI_SCALE` is set. `wxWindowMSW::GetDPI()`,
   `wxDisplayMSW::GetPPI()` and the Direct2D render target report the adjusted DPI, and `WM_DPICHANGED`
   rescales a window between adjusted DPIs. `wxMSWSetDPIAdjustment()` sets the steps and rescales the open

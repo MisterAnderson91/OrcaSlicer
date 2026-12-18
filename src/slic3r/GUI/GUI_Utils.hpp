@@ -128,10 +128,10 @@ void on_window_geometry(wxTopLevelWindow *tlw, std::function<void()> callback);
 enum { DPI_DEFAULT = 96 };
 
 int get_dpi_for_window(const wxWindow *window);
-// The DPI that the system gives the window's display, before the interface size preference and --ui-scale move it.
+// The DPI that the system gives the window's display, before the interface zoom level preference and --ui-scale move it.
 int get_system_dpi_for_window(const wxWindow *window);
 #ifdef _WIN32
-// The interface size preference (Preferences > Appearance): the UI is drawn this many of the scales Windows offers
+// The interface zoom level preference (Preferences > Appearance): the UI is drawn this many of the scales Windows offers
 // (100%, 125%, ... 500%) from each display's own scale, within 100% and 500%. Sets the steps and rescales the open
 // windows at once, as a move to a display with another scale does. --ui-scale, which fixes one scale for the run,
 // takes precedence.

@@ -112,7 +112,7 @@ void apply_preference(const std::string& key);
 const std::vector<std::string>& canvas_preferences();
 
 #ifdef _WIN32
-// The interface size preference's steps, -3 to 3, as `config` stores them; 0 where it stores anything else.
+// The interface zoom level preference's steps, -3 to 3, as `config` stores them; 0 where it stores anything else.
 int ui_scale_adjust(const AppConfig& config);
 #endif
 

@@ -14,6 +14,7 @@
 #include "libslic3r/Color.hpp"
 #include "libslic3r/Format/DRC.hpp"
 #include "Operations/PreferenceOps.hpp"
+#include "format.hpp"
 #include <wx/dataobj.h>
 #include <wx/gdicmn.h>
 #include <wx/brush.h>
@@ -1302,17 +1303,26 @@ void PreferencesDialog::show_ui_scale_note()
     if (m_ui_scale_note == nullptr)
         return;
     const int unused = ui_scale_fixed() ? 0 : ui_scale_unused_steps(this);
-    wxString  note;
+    // The setting closest to the chosen one that the display takes, as the dropdown shows it: -2, 0, +2.
+    const int      limit       = Ops::ui_scale_adjust(*app_config) - unused;
+    const wxString limit_label = limit > 0 ? wxString::Format("+%d", limit) : wxString::Format("%d", limit);
+    wxString       note;
     if (ui_scale_fixed())
-        // TRN Preferences, under Interface size, while a command line option sets the size until OrcaSlicer closes. The
-        // row shows the saved setting, which the option does not change.
+        // TRN Preferences, under Interface zoom level, while a command line option sets the size until OrcaSlicer
+        // closes. The row shows the saved setting, which the option does not change.
         note = _L("(set for this run by the command line)");
     else if (unused < 0)
-        note = _L("OrcaSlicer is already as small as it can be on this display.");
+        // TRN Preferences, under Interface zoom level. %1% is a setting of the dropdown, such as -2. Settings below it
+        // have the same effect on the display OrcaSlicer is on, and another display may take more.
+        note = format_wxstr(_L("The lowest setting this display can use is currently %1%."), limit_label);
     else if (unused > 0)
-        note = _L("OrcaSlicer is already as large as it can be on this display.");
+        // TRN Preferences, under Interface zoom level. %1% is a setting of the dropdown, such as +2. Settings above it
+        // have the same effect on the display OrcaSlicer is on, and another display may take more.
+        note = format_wxstr(_L("The highest setting this display can use is currently %1%."), limit_label);
     m_ui_scale_note->SetLabel(note);
-    m_ui_scale_note->Show(!note.empty());
+    // The whole row, its margin too, so the grid leaves no gap for it while there is no note.
+    if (wxSizer* row = m_ui_scale_note->GetContainingSizer())
+        row->ShowItems(!note.empty());
     m_parent->Layout();
 }
 #endif

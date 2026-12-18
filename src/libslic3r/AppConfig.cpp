@@ -456,7 +456,7 @@ void AppConfig::set_defaults()
         set("dark_color_mode", "0");
 #endif
 
-    // Steps from the display's own scale that the UI is drawn at (Preferences > Appearance > Interface size).
+    // Steps from the display's own scale that the UI is drawn at (Preferences > Appearance > Interface zoom level).
     if (get("ui_scale_adjust").empty())
         set("ui_scale_adjust", "0");
 

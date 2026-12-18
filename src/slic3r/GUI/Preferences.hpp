@@ -93,7 +93,7 @@ public:
     ::CheckBox * m_sync_user_preset_checkbox = {nullptr};
     ::CheckBox * m_bambu_cloud_checkbox      = {nullptr};
     ::Label *    m_mcp_intro                 = {nullptr};
-    ::Label *    m_ui_scale_note             = {nullptr}; // under Interface size, when its steps cannot all take effect
+    ::Label *    m_ui_scale_note             = {nullptr}; // under Interface zoom level, when its steps cannot all take effect
     ::Label *    m_mcp_status_dot            = {nullptr};
     ::Label *    m_mcp_status                = {nullptr};
     ::Label *    m_mcp_address               = {nullptr};
@@ -132,7 +132,7 @@ public:
     // Shows the downloads folder the app configuration holds in its row. Ops::apply_preference() calls it.
     void        show_download_path();
 #ifdef _WIN32
-    // Shows, under Interface size, that --ui-scale sets the size for this run or that the dialog's display cannot take
+    // Shows, under Interface zoom level, that --ui-scale sets the size for this run or that the dialog's display cannot take
     // all the steps; hides the note otherwise. Ops::apply_preference() and a move to another display call it.
     void        show_ui_scale_note();
 #endif

@@ -175,7 +175,7 @@ std::vector<Preference> build_table()
     dark_mode.fallback    = "0"; // stored as 1 or 0
     dark_mode.own_row     = true;
     // Steps from the display's own scale (set_ui_scale_adjust()); the dialog notes where the display cannot take them.
-    t.choice("ui_scale_adjust", L("Interface size"),
+    t.choice("ui_scale_adjust", L("Interface zoom level"),
              {{"-3", "-3"}, {"-2", "-2"}, {"-1", "-1"}, {"0", "0"}, {"1", "+1"}, {"2", "+2"}, {"3", "+3"}},
              {L("Makes OrcaSlicer's text and controls larger or smaller. 0 is the normal size for this display.")})
         .fallback = "0";
