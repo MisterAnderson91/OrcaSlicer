@@ -1,0 +1,29 @@
+# TEMPORARY, wip/ui-scale-combobox only: builds Windows x64 alone while the UI scale
+# combobox is developed. Removed before the work moves to the pull request.
+name: WIP Windows build
+
+on:
+  push:
+    branches:
+      - wip/ui-scale-combobox
+  workflow_dispatch:
+
+concurrency:
+  group: wip-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_windows:
+    name: Build Windows x64
+    permissions:
+      actions: write
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-latest
+      arch: x64
+      compiler: clang
+      build-deps-only: false
+      force-build: false
+    secrets: inherit
