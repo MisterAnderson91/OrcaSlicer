@@ -94,6 +94,7 @@ public:
     ::CheckBox * m_bambu_cloud_checkbox      = {nullptr};
     ::Label *    m_mcp_intro                 = {nullptr};
     ::Label *    m_ui_scale_note             = {nullptr}; // under Interface zoom level, when its steps cannot all take effect
+    int          m_ui_scale_note_tab         = -1;        // the tab whose rows hold it
     ::Label *    m_mcp_status_dot            = {nullptr};
     ::Label *    m_mcp_status                = {nullptr};
     ::Label *    m_mcp_address               = {nullptr};

@@ -1320,9 +1320,10 @@ void PreferencesDialog::show_ui_scale_note()
         // have the same effect on the display OrcaSlicer is on, and another display may take more.
         note = format_wxstr(_L("The highest setting this display can use is currently %1%."), limit_label);
     m_ui_scale_note->SetLabel(note);
-    // The whole row, its margin too, so the grid leaves no gap for it while there is no note.
+    // The whole row, its margin too, so the grid leaves no gap for it while there is no note. Selecting a tab shows all
+    // of its rows, so it calls this again; on another tab the row stays hidden with the rest.
     if (wxSizer* row = m_ui_scale_note->GetContainingSizer())
-        row->ShowItems(!note.empty());
+        row->ShowItems(!note.empty() && m_pref_tabs->GetSelection() == m_ui_scale_note_tab);
     m_parent->Layout();
 }
 #endif
@@ -1953,6 +1954,9 @@ void PreferencesDialog::create()
             m_pref_tabs->SetItemBold(i, i == selection);
             f_sizers[i]->Show(i == selection);
         }
+#ifdef _WIN32
+        show_ui_scale_note();
+#endif
         Layout();
         Thaw();
     });
@@ -2037,9 +2041,6 @@ void PreferencesDialog::on_dpi_changed(const wxRect &suggested_rect) {
     m_mcp_transport_hint->Wrap(FromDIP(MCP_HINT_WIDTH));
     m_mcp_agent_hint->Wrap(FromDIP(MCP_HINT_WIDTH));
     m_mcp_copy_button->SetMinSize(FromDIP(MCP_COPY_BUTTON_SIZE)); // Rescale() restored the Parameter style's width
-#ifdef _WIN32
-    show_ui_scale_note(); // the dialog may be on a display that takes more or fewer of the steps
-#endif
 
     wxCommandEvent event(wxEVT_TAB_SEL_CHANGED, m_pref_tabs->GetId());
     event.SetInt(sel);
@@ -2335,6 +2336,7 @@ void PreferencesDialog::add_rows_after(wxFlexGridSizer* g_sizer, const Ops::Pref
         item_ui_scale_note->AddSpacer(FromDIP(DESIGN_LEFT_MARGIN));
         item_ui_scale_note->Add(m_ui_scale_note, 0, wxBOTTOM, FromDIP(4));
         g_sizer->Add(item_ui_scale_note);
+        m_ui_scale_note_tab = int(f_sizers.size()) - 1;
         show_ui_scale_note();
     }
 #endif
