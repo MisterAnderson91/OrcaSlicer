@@ -1303,20 +1303,20 @@ void PreferencesDialog::show_ui_scale_note()
     if (m_ui_scale_note == nullptr)
         return;
     const int unused = ui_scale_fixed() ? 0 : ui_scale_unused_steps(this);
-    // The setting closest to the chosen one that the display takes, as the dropdown shows it: -2, 0, +2.
+    // The setting closest to the chosen one that the display takes, as the dropdown shows it: -2, Default, +2.
     const int      limit       = Ops::ui_scale_adjust(*app_config) - unused;
-    const wxString limit_label = limit > 0 ? wxString::Format("+%d", limit) : wxString::Format("%d", limit);
+    const wxString limit_label = limit == 0 ? _L("Default") : wxString::Format(limit > 0 ? "+%d" : "%d", limit);
     wxString       note;
     if (ui_scale_fixed())
         // TRN Preferences, under Interface zoom level, while a command line option sets the size until OrcaSlicer
         // closes. The row shows the saved setting, which the option does not change.
         note = _L("(set for this run by the command line)");
     else if (unused < 0)
-        // TRN Preferences, under Interface zoom level. %1% is a setting of the dropdown, such as -2. Settings below it
+        // TRN Preferences, under Interface zoom level. %1% is a setting of the dropdown: -3 to -1 or Default. Settings below it
         // have the same effect on the display OrcaSlicer is on, and another display may take more.
         note = format_wxstr(_L("The lowest setting this display can use is currently %1%."), limit_label);
     else if (unused > 0)
-        // TRN Preferences, under Interface zoom level. %1% is a setting of the dropdown, such as +2. Settings above it
+        // TRN Preferences, under Interface zoom level. %1% is a setting of the dropdown: Default or +1 to +3. Settings above it
         // have the same effect on the display OrcaSlicer is on, and another display may take more.
         note = format_wxstr(_L("The highest setting this display can use is currently %1%."), limit_label);
     m_ui_scale_note->SetLabel(note);
